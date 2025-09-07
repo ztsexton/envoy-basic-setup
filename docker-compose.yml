@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  envoy:
+    build: .
+    ports:
+      - "80:80"
+    depends_on:
+      - mytest
+      - mytest2
+  mytest:
+    image: hashicorp/http-echo
+    command: ["-text=Hello from mytest.com"]
+    ports:
+      - "8081:5678"
+  mytest2:
+    image: hashicorp/http-echo
+    command: ["-text=Hello from mytest2.com"]
+    ports:
+      - "8082:5678"
